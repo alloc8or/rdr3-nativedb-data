@@ -40676,15 +40676,15 @@
 			"params": [
 				{
 					"type": "float",
-					"name": "t"
+					"name": "normalizedT"
 				},
 				{
 					"type": "float",
-					"name": "b"
+					"name": "begin"
 				},
 				{
 					"type": "float",
-					"name": "d"
+					"name": "end"
 				},
 				{
 					"type": "int",
