@@ -12419,12 +12419,12 @@
 	},
 	"CRASHLOG": {
 		"0x0FD3ECF9D0C8655F": {
-			"name": "_0x0FD3ECF9D0C8655F",
-			"comment": "",
+			"name": "_BACKTRACE_CRASH_NOW",
+			"comment": "Appends \"CrashNow: <reason>\" to the SCRIPT LOG section of the crash report (Backtrace), then crashes the game immediately (__debugbreak). Formatted into a 512-byte buffer; longer output is truncated.",
 			"params": [
 				{
 					"type": "const char*",
-					"name": "p0"
+					"name": "reason"
 				}
 			],
 			"return_type": "void",
@@ -12432,12 +12432,12 @@
 			"unused": true
 		},
 		"0xCA0BAC376C541978": {
-			"name": "_0xCA0BAC376C541978",
-			"comment": "",
+			"name": "_BACKTRACE_SET_SCRIPT_LOG_VERSION",
+			"comment": "Sets the \"ScriptLogVersion: <version>\" string printed in the SCRIPT LOG header of the crash report (Backtrace). Max 127 characters, longer input is truncated.",
 			"params": [
 				{
 					"type": "const char*",
-					"name": "p0"
+					"name": "version"
 				}
 			],
 			"return_type": "void",
@@ -12445,12 +12445,12 @@
 			"unused": true
 		},
 		"0x3A66F1963B223F61": {
-			"name": "_0x3A66F1963B223F61",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_TABLE_BEGIN",
+			"comment": "Appends \"BeginTable: <tableName>\" to the SCRIPT LOG section of the crash report (Backtrace). Close it with _BACKTRACE_LOG_TABLE_END. Formatted into a 512-byte buffer; longer output is truncated. Returns true if text was written.",
 			"params": [
 				{
 					"type": "const char*",
-					"name": "p0"
+					"name": "tableName"
 				}
 			],
 			"return_type": "BOOL",
@@ -12458,20 +12458,20 @@
 			"unused": true
 		},
 		"0x7C680FF55617F82F": {
-			"name": "_0x7C680FF55617F82F",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_NEW_LINE",
+			"comment": "Appends a new line to the SCRIPT LOG section of the crash report (Backtrace). Returns true if text was written.",
 			"params": [],
 			"return_type": "BOOL",
 			"build": "1207",
 			"unused": true
 		},
 		"0xD8E3D22AA4F0E0A5": {
-			"name": "_0xD8E3D22AA4F0E0A5",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_VAR_STRING",
+			"comment": "Appends value as \"%s;\" to the SCRIPT LOG section of the crash report (Backtrace). Formatted into a 512-byte buffer; longer output is truncated. Returns true if text was written.",
 			"params": [
 				{
 					"type": "const char*",
-					"name": "p0"
+					"name": "value"
 				}
 			],
 			"return_type": "BOOL",
@@ -12479,12 +12479,12 @@
 			"unused": true
 		},
 		"0xA67F0B039D9CD513": {
-			"name": "_0xA67F0B039D9CD513",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_VALUE_BOOL",
+			"comment": "Appends value as \"%d;\" (0/1) to the SCRIPT LOG section of the crash report (Backtrace). Returns true if text was written.",
 			"params": [
 				{
 					"type": "BOOL",
-					"name": "p0"
+					"name": "value"
 				}
 			],
 			"return_type": "BOOL",
@@ -12492,12 +12492,12 @@
 			"unused": true
 		},
 		"0xE72E234B30DA7B7A": {
-			"name": "_0xE72E234B30DA7B7A",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_VALUE_INT",
+			"comment": "Appends value as \"%d;\" to the SCRIPT LOG section of the crash report (Backtrace). Returns true if text was written.",
 			"params": [
 				{
 					"type": "int",
-					"name": "p0"
+					"name": "value"
 				}
 			],
 			"return_type": "BOOL",
@@ -12505,12 +12505,12 @@
 			"unused": true
 		},
 		"0x87F005C969EF1563": {
-			"name": "_0x87F005C969EF1563",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_VALUE_FLOAT",
+			"comment": "Appends value as \"%f;\" to the SCRIPT LOG section of the crash report (Backtrace). Returns true if text was written.",
 			"params": [
 				{
 					"type": "float",
-					"name": "p0"
+					"name": "value"
 				}
 			],
 			"return_type": "BOOL",
@@ -12518,8 +12518,8 @@
 			"unused": true
 		},
 		"0x23CCAB8F40B9CBEE": {
-			"name": "_0x23CCAB8F40B9CBEE",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_VALUE_VECTOR",
+			"comment": "Appends the vector as \"<%f, %f, %f>;\" to the SCRIPT LOG section of the crash report (Backtrace). Returns true if text was written.",
 			"params": [
 				{
 					"type": "float",
@@ -12539,20 +12539,20 @@
 			"unused": true
 		},
 		"0xF0D545C1EEAD614A": {
-			"name": "_0xF0D545C1EEAD614A",
-			"comment": "",
+			"name": "_BACKTRACE_LOG_TABLE_END",
+			"comment": "Appends \"\\nEndTable\\n\" to the SCRIPT LOG section of the crash report (Backtrace), ending the table started with _BACKTRACE_LOG_TABLE_BEGIN. Returns true if text was written.",
 			"params": [],
 			"return_type": "BOOL",
 			"build": "1207",
 			"unused": true
 		},
 		"0x33C1D63E55FA4284": {
-			"name": "_0x33C1D63E55FA4284",
-			"comment": "",
+			"name": "_BACKTRACE_COMMENT",
+			"comment": "Appends value followed by a new line to the SCRIPT LOG section of the crash report (Backtrace). Formatted into a 512-byte buffer; longer output is truncated. Returns true if text was written.",
 			"params": [
 				{
 					"type": "const char*",
-					"name": "p0"
+					"name": "value"
 				}
 			],
 			"return_type": "BOOL",
@@ -12560,24 +12560,24 @@
 			"unused": true
 		},
 		"0x4E42CA5BCD45444A": {
-			"name": "_0x4E42CA5BCD45444A",
-			"comment": "",
+			"name": "_BACKTRACE_CLEAR",
+			"comment": "Clears the SCRIPT LOG section of the crash report (Backtrace). ScriptLogVersion and the running script thread list are kept.",
 			"params": [],
 			"return_type": "void",
 			"build": "1207",
 			"unused": true
 		},
 		"0xDA05310EA94DC8C6": {
-			"name": "_0xDA05310EA94DC8C6",
-			"comment": "unused = true",
+			"name": "_BACKTRACE_LOG_ANNOTATION",
+			"comment": "Sets a named key/value annotation (attribute) on the crash report via rage::sysException::SetAnnotation. Value buffer is 64 bytes. Does not write to the SCRIPT LOG section.",
 			"params": [
 				{
 					"type": "const char*",
-					"name": "p0"
+					"name": "name"
 				},
 				{
 					"type": "const char*",
-					"name": "p1"
+					"name": "value"
 				}
 			],
 			"return_type": "void",
