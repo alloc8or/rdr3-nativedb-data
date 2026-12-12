@@ -4803,16 +4803,16 @@
 			"build": "1207"
 		},
 		"0xA6847BBA4FCDD13F": {
-			"name": "_0xA6847BBA4FCDD13F",
-			"comment": "",
+			"name": "_PLAY_PAIN_WITH_NAME",
+			"comment": "Forces a ped to play a one-shot named pain vocalization. Does not apply damage, ragdoll the ped or create an impact sound. The actual voice clip depends on the ped's active voice set.\npainName: PAIN_LOW",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Ped",
+					"name": "ped"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "const char*",
+					"name": "painName"
 				}
 			],
 			"return_type": "void",
@@ -29360,14 +29360,14 @@
 		},
 		"0x9D37EB5003E0F2CF": {
 			"name": "_0x9D37EB5003E0F2CF",
-			"comment": "",
+			"comment": "Enables actual value output for draws into a named rendertarget. Without this call, anything drawn only contributes its alpha channel (sprites and rects appear as black silhouettes). With it, the drawn luminance reaches the target.\nCall it every frame after SET_TEXT_RENDER_ID, before drawing.\np1: always 1 in scripts, other values untested.\n\nScript usage: _0x9D37EB5003E0F2CF(GET_NAMED_RENDERTARGET_RENDER_ID(\"cata_mp_stamp_ct\"), 1), directly followed by a black DRAW_RECT clear.\nNote: the catalog stamp rendertarget (cata_mp_stamp_ct) is an L8 single channel texture, so output on that surface is always monochrome.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "int",
+					"name": "renderId"
 				},
 				{
-					"type": "Any",
+					"type": "int",
 					"name": "p1"
 				}
 			],
@@ -37536,7 +37536,7 @@
 		},
 		"0x02FF4CF43B7209D1": {
 			"name": "SET_BLIP_FLASH_TIMER",
-			"comment": "",
+			"comment": "In RDR3 this sets the map card info of a blip instead of a flash timer. Required to receive map card UI events for the blip; passing 0 for blipType and mapCardId disables the events again.\nblipType: 16-bit value, e.g. 70/100 = BLIP_TOWN, 71 = BLIP_MISSION, 72 = BLIP_CUTSCENE, 91 = BLIP_PLAYER, 93 = BLIP_FAST_TRAVEL, 96 = BLIP_POSSE_CAMP\nmapCardId: e.g. joaat(\"SHOP_MOONSHINE_STILL\")",
 			"params": [
 				{
 					"type": "Blip",
@@ -37548,7 +37548,7 @@
 				},
 				{
 					"type": "Hash",
-					"name": "blipHash"
+					"name": "mapCardId"
 				}
 			],
 			"return_type": "void",
@@ -37558,7 +37558,7 @@
 		},
 		"0x0DF2B55F717DDB10": {
 			"name": "SET_BLIP_FLASHES",
-			"comment": "",
+			"comment": "In RDR3 this gets the map card info set with SET_BLIP_FLASH_TIMER instead of setting blip flashing. Returns true and writes blipType and mapCardId if the blip has map card info.",
 			"params": [
 				{
 					"type": "Blip",
@@ -37566,11 +37566,11 @@
 				},
 				{
 					"type": "int*",
-					"name": "p1"
+					"name": "blipType"
 				},
 				{
 					"type": "Hash*",
-					"name": "p2"
+					"name": "mapCardId"
 				}
 			],
 			"return_type": "BOOL",
@@ -43506,8 +43506,8 @@
 			"build": "1207"
 		},
 		"0x5170DDA6D63ACAAA": {
-			"name": "_IS_PED_DECOMPOSED",
-			"comment": "",
+			"name": "_GET_PED_DECOMPOSED",
+			"comment": "Returns the decomposed state set with SET_PED_DECOMPOSED.",
 			"params": [
 				{
 					"type": "Ped",
@@ -43519,7 +43519,7 @@
 		},
 		"0x674B90BE1115846D": {
 			"name": "SET_PED_DECOMPOSED",
-			"comment": "",
+			"comment": "Sets the decomposed state of a ped or animal (usually a corpse), read it back with _GET_PED_DECOMPOSED. On its own it changes little visually: for a rotten look also apply an aged carcass damage pack with APPLY_PED_DAMAGE_PACK (e.g. PD_Deer_aged_carcass_Hvy) and use the PERSISTENCE natives for progression over time. Flies/maggots are separate PTFX.",
 			"params": [
 				{
 					"type": "Ped",
@@ -55089,8 +55089,8 @@
 			"build": "1207"
 		},
 		"0xD503D6F0986D58BC": {
-			"name": "_SET_OBJECT_PROMPT_NAME_FROM_GXT_ENTRY",
-			"comment": "_SET_FORCE* - _SET_LOCAL*",
+			"name": "_SET_INFO_OBJECT_NAME_FROM_GXT_LABEL",
+			"comment": "",
 			"params": [
 				{
 					"type": "Object",
@@ -55105,8 +55105,8 @@
 			"build": "1207"
 		},
 		"0xAEE6C800E124CFE1": {
-			"name": "_SET_OBJECT_PROMPT_NAME",
-			"comment": "_SET_FORCE* - _SET_LOCAL*",
+			"name": "_SET_INFO_OBJECT_NAME_FROM_STRING",
+			"comment": "",
 			"params": [
 				{
 					"type": "Object",
@@ -59175,7 +59175,7 @@
 		},
 		"0x931B241409216C1F": {
 			"name": "SET_PED_OWNS_ANIMAL",
-			"comment": "",
+			"comment": "animal must be a ped with an animal component (e.g. a horse). Enables the horse items wheel (TAB) for the ped. Despite comments in some scripts, it does not make the horse rear.",
 			"params": [
 				{
 					"type": "Ped",
@@ -65865,7 +65865,7 @@
 		},
 		"0x46DF918788CB093F": {
 			"name": "APPLY_PED_DAMAGE_PACK",
-			"comment": "https://github.com/femga/rdr3_discoveries/blob/master/peds_customization/ped_decals.lua",
+			"comment": "https://github.com/femga/rdr3_discoveries/blob/master/peds_customization/ped_decals.lua\nAged carcass packs: PD_Deer_aged_carcass_Lit / _Med / _Hvy, PD_Human_aged_carcass_*, PD_Ex_Small_aged_carcass_*. The prefix must match the ped type.",
 			"params": [
 				{
 					"type": "Ped",
@@ -66787,16 +66787,16 @@
 			"build": "1207"
 		},
 		"0xD2F0FE8805D91647": {
-			"name": "_0xD2F0FE8805D91647",
-			"comment": "",
+			"name": "_PLAY_FACIAL_ANIM",
+			"comment": "Plays a one-shot facial animation/reaction on a ped, briefly blended over the ped's current facial expression. Unlike SET_FACIAL_IDLE_ANIM_OVERRIDE, this does not set a persistent facial mood and does not need to be cleared.\nfacialAnim: ONESHOTPAIN (brief pain grimace), ONESHOTSHOCKED (brief shocked/startled expression)\nScripts use ONESHOTSHOCKED right after setting \"mood_scared\", so one-shot reactions can be layered over an idle mood.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Ped",
+					"name": "ped"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "Hash",
+					"name": "facialAnim"
 				}
 			],
 			"return_type": "void",
@@ -75172,7 +75172,7 @@
 			"build": "1207"
 		},
 		"0xFCA8FB9E15FA80D3": {
-			"name": "_SET_PED_PROMPT_NAME_FROM_GXT_ENTRY",
+			"name": "_SET_INFO_NAME_FROM_GXT_LABEL",
 			"comment": "",
 			"params": [
 				{
@@ -75188,7 +75188,7 @@
 			"build": "1207"
 		},
 		"0x4A48B6E03BABB4AC": {
-			"name": "_SET_PED_PROMPT_NAME",
+			"name": "_SET_INFO_NAME_FROM_STRING",
 			"comment": "",
 			"params": [
 				{
@@ -75204,7 +75204,7 @@
 			"build": "1207"
 		},
 		"0xC2745D9261664901": {
-			"name": "_SET_PED_PROMPT_NAME_FROM_GXT_ENTRY_2",
+			"name": "_SET_INFO_NAME_FROM_GXT_LABEL_2",
 			"comment": "",
 			"params": [
 				{
@@ -75220,8 +75220,8 @@
 			"build": "1207"
 		},
 		"0x19B14E04B009E28B": {
-			"name": "_SET_PED_PROMPT_NAME_2",
-			"comment": "",
+			"name": "_SET_INFO_NAME_FROM_STRING_2",
+			"comment": "Unlike _SET_INFO_NAME_FROM_STRING, which converts any value passed to it into a plain string, this also accepts a VAR_STRING in addition to a basic string.",
 			"params": [
 				{
 					"type": "Ped",
@@ -76392,15 +76392,15 @@
 		},
 		"0xE225CEF1901F6108": {
 			"name": "_0xE225CEF1901F6108",
-			"comment": "",
+			"comment": "Adds the ped (corpse) to the persistent corpses manager, with its persistence timestamp set to the current game clock time. If timeOffset > 0, it is subtracted from that timestamp (in game clock seconds), so the corpse starts at a later decay stage.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Ped",
+					"name": "ped"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "int",
+					"name": "timeOffset"
 				}
 			],
 			"return_type": "void",
@@ -76467,28 +76467,28 @@
 			"build": "1207"
 		},
 		"0x2E545965DF98D476": {
-			"name": "_0x2E545965DF98D476",
-			"comment": "",
+			"name": "_PERSISTENCE_GET_AGE_OF_CORPSE",
+			"comment": "Returns how many in-game hours have passed since the corpse's persistence timestamp: (game clock seconds - timestamp) / 3600, clamped to 0..65535. Returns 0 if the entity is invalid or not tracked by the persistent corpses manager.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Entity",
+					"name": "entity"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "int",
 			"build": "1207"
 		},
 		"0xF5622FA6ACFCA7DB": {
-			"name": "_0xF5622FA6ACFCA7DB",
-			"comment": "",
+			"name": "_PERSISTENCE_SET_AGE_OF_CORPSE",
+			"comment": "Ages a persistent corpse: moves its persistence timestamp back by gameHours * 3600 game clock seconds, so _PERSISTENCE_GET_AGE_OF_CORPSE goes up by gameHours. Repeated calls add up. gameHours must be > 0. If the entity is not tracked yet, the value is queued and applied once it is.\nNote: despite the SET name this adds to the age.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Entity",
+					"name": "entity"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "int",
+					"name": "gameHours"
 				}
 			],
 			"return_type": "void",
@@ -76511,43 +76511,43 @@
 			"build": "1207"
 		},
 		"0xDC0A1F0ECEC9F0C0": {
-			"name": "_0xDC0A1F0ECEC9F0C0",
-			"comment": "",
+			"name": "_PERSISTENCE_SET_CORPSE_LIFETIME_MULTIPLIER",
+			"comment": "Sets the lifetime multiplier of a persistent corpse (default 1.0). The corpse is released once timestamp + lifetime hours * 3600 * multiplier has passed, so higher values keep it longer; values >= 100000.0 keep it indefinitely. If the entity is not tracked yet, the value is queued and applied once it is.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Entity",
+					"name": "entity"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "float",
+					"name": "multiplier"
 				}
 			],
 			"return_type": "void",
 			"build": "1207"
 		},
 		"0x5A79220F6D38D7C3": {
-			"name": "_0x5A79220F6D38D7C3",
-			"comment": "",
+			"name": "_PERSISTENCE_GET_CORPSE_LIFETIME_MULTIPLIER",
+			"comment": "Returns the lifetime multiplier of a persistent corpse set with _PERSISTENCE_SET_CORPSE_LIFETIME_MULTIPLIER, or -1.0 if the entity is not tracked.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Entity",
+					"name": "entity"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "float",
 			"build": "1207"
 		},
 		"0xCFDA2518F322D836": {
 			"name": "_0xCFDA2518F322D836",
-			"comment": "",
+			"comment": "Returns true if the entity is tracked by the persistent corpses manager.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Entity",
+					"name": "entity"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0x1F56FB3FDB4EAF65": {
@@ -79176,16 +79176,16 @@
 			"gta_jhash": "0x8866D9D0"
 		},
 		"0x3DAABE78A23694BC": {
-			"name": "_0x3DAABE78A23694BC",
-			"comment": "",
+			"name": "_GET_PLAYER_FREE_AIM_COORDS",
+			"comment": "Retrieves the world position the player is free aiming at.\nSeems to return a zero vector if the distance from the player to the aimed coords is greater than 85.0.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Player",
+					"name": "player"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "Vector3*",
+					"name": "coords"
 				}
 			],
 			"return_type": "void",
@@ -82628,7 +82628,7 @@
 		},
 		"0x83FCD6921FC8FD05": {
 			"name": "_SET_DEADEYE_TAGGING_CONFIG",
-			"comment": "",
+			"comment": "Sets the tagging filter of the player's Dead Eye ability. Values seen in debug scripts: 6 = FILTER_RESTRICTED (tagging restricted to AI and animals), 7 = FILTER_UNRESTRICTED.",
 			"params": [
 				{
 					"type": "Player",
@@ -120698,15 +120698,15 @@
 		},
 		"0xC71FE230A513C30F": {
 			"name": "GET_PED_BACKUP_WEAPON",
-			"comment": "",
+			"comment": "Returns the backup weapon of the ped at the specified hand attach point, see _IS_PED_CARRYING_BACKUP_WEAPON.\nattachPoint: WEAPON_ATTACH_POINT_HAND_PRIMARY (0) or WEAPON_ATTACH_POINT_HAND_SECONDARY (1); any non-zero value is treated as 1.",
 			"params": [
 				{
 					"type": "Ped",
 					"name": "ped"
 				},
 				{
-					"type": "BOOL",
-					"name": "p1"
+					"type": "int",
+					"name": "attachPoint"
 				}
 			],
 			"return_type": "Hash",
@@ -120714,7 +120714,7 @@
 		},
 		"0x486C96A0DCD2BC92": {
 			"name": "_IS_PED_CARRYING_BACKUP_WEAPON",
-			"comment": "Returns true if the ped is carrying a backup weapon at the specified attach point. Use GET_PED_BACKUP_WEAPON to get the weapon hash.",
+			"comment": "Returns true if the ped is carrying a backup weapon at the specified hand attach point. Use GET_PED_BACKUP_WEAPON to get the weapon hash.\nattachPoint: WEAPON_ATTACH_POINT_HAND_PRIMARY (0) or WEAPON_ATTACH_POINT_HAND_SECONDARY (1); any non-zero value is treated as 1.",
 			"params": [
 				{
 					"type": "Ped",
