@@ -4519,7 +4519,7 @@
 			"build": "1207"
 		},
 		"0x4A98E228A936DBCC": {
-			"name": "_GET_CURRENT_PLAYING_SPEECH_FOR_PED",
+			"name": "_GET_PLAYING_SPEECH_FOR_PED",
 			"comment": "Returns the hash of the speech context currently being spoken by the ped (e.g. joaat(\"TAUNT_GEN_LOCATION\")), or 0 when silent. Counterpart to _GET_LAST_PLAYED_SPEECH_FOR_PED.",
 			"params": [
 				{
@@ -4577,7 +4577,7 @@
 			"build": "1207"
 		},
 		"0x9D6DEC9791A4E501": {
-			"name": "_CAN_PED_PLAY_AMBIENT_SPEECH",
+			"name": "_0x9D6DEC9791A4E501",
 			"comment": "Returns true or false if the ped can say a specific speech line with PLAY_PED_AMBIENT_SPEECH_NATIVE, similar to DOES_CONTEXT_EXIST_FOR_THIS_PED.\nNot reliable on remote clients when used on a player ped.\nParams: p2 and p3 are usually false and true, respectively.",
 			"params": [
 				{
@@ -9187,7 +9187,7 @@
 			"build": "1207"
 		},
 		"0x71D71E08A7ED5BD7": {
-			"name": "_SET_GAMEPLAY_CAM_GROUND_LEVEL_ZOOM",
+			"name": "_0x71D71E08A7ED5BD7",
 			"comment": "Zooms in the third person camera closer to ground level.\nMust be called every frame to interpolate.\nPass false to reset.",
 			"params": [
 				{
