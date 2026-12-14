@@ -10563,18 +10563,18 @@
 		},
 		"0x4138EE36BC3DC0A7": {
 			"name": "_0x4138EE36BC3DC0A7",
-			"comment": "",
+			"comment": "Returns true if flag bit p1 is set for the camera. Same input as _IS_CAMERA_AVAILABLE (dictionary name at offset 0, camera name at +0x40). Scripts check 4 (then call _0x8E036B41C37D0E5F) and 9 (then _0x728491FB3DFFEF99).",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "const char*",
+					"name": "cameraDictionary"
 				},
 				{
-					"type": "Any",
+					"type": "int",
 					"name": "p1"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0xFEB8646818294C75": {
@@ -14870,14 +14870,14 @@
 		},
 		"0x4F9E3ED7617123AC": {
 			"name": "_0x4F9E3ED7617123AC",
-			"comment": "",
+			"comment": "Checked with a parseddata file hash, often obtained using GET_HASH_KEY. Some scripts check this when PARSEDDATA_IS_FILE_VALID returns false.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Hash",
+					"name": "fileHash"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0xCA56DD6AB7A39F64": {
@@ -70219,18 +70219,18 @@
 		},
 		"0xA218D2BBCAA7388C": {
 			"name": "_0xA218D2BBCAA7388C",
-			"comment": "",
+			"comment": "Checked as a boolean predicate on a ped (primarily the player ped). p1: 0 or 1, other values return false.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Ped",
+					"name": "ped"
 				},
 				{
-					"type": "Any",
+					"type": "int",
 					"name": "p1"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0x68772DB2B2526F9F": {
@@ -71169,14 +71169,14 @@
 		},
 		"0x633F83B301C87994": {
 			"name": "_0x633F83B301C87994",
-			"comment": "",
+			"comment": "Frequently used alongside _DISABLE_AMBIENT_LOOK_AT_REQUESTS in ambient vignette scripts. Observed p1 values: 122 and 131.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Ped",
+					"name": "ped"
 				},
 				{
-					"type": "Any",
+					"type": "int",
 					"name": "p1"
 				}
 			],
@@ -75631,14 +75631,14 @@
 	"PERSCHAR": {
 		"0x63AA2B8EB087886A": {
 			"name": "_0x63AA2B8EB087886A",
-			"comment": "",
+			"comment": "Called with a persistent character hash (such as joaat(\"PERSCHAR_COMP_HORSE_DUTCH\")) and a label hash (such as GET_HASH_KEY(\"HORSE_NAME_GANG_DUTCH\")).",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Hash",
+					"name": "persCharHash"
 				},
 				{
-					"type": "Any",
+					"type": "Hash",
 					"name": "p1"
 				}
 			],
@@ -75659,15 +75659,15 @@
 		},
 		"0x8BC555034A5A5E8C": {
 			"name": "_0x8BC555034A5A5E8C",
-			"comment": "",
+			"comment": "Called with a persistent character hash and a model hash. Commonly used before _CREATE_PERSISTENT_CHARACTER when the desired model differs from _GET_PERSCHAR_MODEL_NAME.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Hash",
+					"name": "persCharHash"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "Hash",
+					"name": "modelHash"
 				}
 			],
 			"return_type": "void",
@@ -75847,23 +75847,23 @@
 		},
 		"0x59C7AD6FEA2AC449": {
 			"name": "_0x59C7AD6FEA2AC449",
-			"comment": "",
+			"comment": "Called with a persistent character handle and world coordinates. Some scripts call this before _FORCE_SPAWN_PERSCHAR or _0x08FC896D2CB31FCC.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "PersChar",
+					"name": "persChar"
 				},
 				{
-					"type": "Any",
-					"name": "p1"
+					"type": "float",
+					"name": "x"
 				},
 				{
-					"type": "Any",
-					"name": "p2"
+					"type": "float",
+					"name": "y"
 				},
 				{
-					"type": "Any",
-					"name": "p3"
+					"type": "float",
+					"name": "z"
 				}
 			],
 			"return_type": "void",
@@ -75995,11 +75995,11 @@
 		},
 		"0xD4B614179BCD0654": {
 			"name": "_0xD4B614179BCD0654",
-			"comment": "",
+			"comment": "Called on a persistent character handle (including values returned by _GET_PERSCHAR_INDEX_FROM_PED_INDEX), often as an alternative branch to _0x59C7AD6FEA2AC449.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "PersChar",
+					"name": "persChar"
 				}
 			],
 			"return_type": "void",
@@ -76127,11 +76127,11 @@
 		},
 		"0x08FC896D2CB31FCC": {
 			"name": "_0x08FC896D2CB31FCC",
-			"comment": "",
+			"comment": "Alternative to _FORCE_SPAWN_PERSCHAR with the same params, but it does not spawn the ped: returns the entity only if the persistent character is already spawned, otherwise 0.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "PersChar",
+					"name": "persChar"
 				},
 				{
 					"type": "BOOL",
@@ -91834,9 +91834,9 @@
 		},
 		"0x99F92061EFE908BA": {
 			"name": "_0x99F92061EFE908BA",
-			"comment": "",
+			"comment": "Checked as a boolean guard in scripts (for example before issuing ped scenario commands).",
 			"params": [],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0x05DD384F39DE1C8C": {
@@ -96292,14 +96292,14 @@
 		},
 		"0x9FF5F9B24E870748": {
 			"name": "_0x9FF5F9B24E870748",
-			"comment": "",
+			"comment": "Checked as a boolean predicate on a ped. Some scripts check this before calling CLEAR_PED_TASKS or CLEAR_PED_TASKS_IMMEDIATELY.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "Ped",
+					"name": "ped"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0xA710DC5D25F8B942": {
@@ -118954,7 +118954,7 @@
 		},
 		"0xC4019CF9AE8E931A": {
 			"name": "_0xC4019CF9AE8E931A",
-			"comment": "",
+			"comment": "Returns coordinates for a volume lock request. Commonly called after _IS_VOLUME_LOCK_REQUEST_VALID_2 and passed to _IS_POINT_NEAR_VOLUME_LOCK_CENTER.",
 			"params": [
 				{
 					"type": "int",
@@ -119022,14 +119022,14 @@
 		},
 		"0xD460135C98940274": {
 			"name": "_0xD460135C98940274",
-			"comment": "",
+			"comment": "Called on a volume lock returned by _CREATE_VOLUME_LOCK or _CREATE_VOLUME_LOCK_ATTACHED_TO_ENTITY when the float parameter is >= 0.0f.",
 			"params": [
 				{
 					"type": "Volume",
 					"name": "volume"
 				},
 				{
-					"type": "Any",
+					"type": "float",
 					"name": "p1"
 				}
 			],
