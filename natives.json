@@ -10563,11 +10563,11 @@
 		},
 		"0x4138EE36BC3DC0A7": {
 			"name": "_0x4138EE36BC3DC0A7",
-			"comment": "Checked as a boolean predicate with a script struct pointer and an integer parameter. Observed p1 values in scripts: 4 and 9.",
+			"comment": "Returns true if flag bit p1 is set for the camera. Same input as _IS_CAMERA_AVAILABLE (dictionary name at offset 0, camera name at +0x40). Scripts check 4 (then call _0x8E036B41C37D0E5F) and 9 (then _0x728491FB3DFFEF99).",
 			"params": [
 				{
-					"type": "Any*",
-					"name": "p0"
+					"type": "const char*",
+					"name": "cameraDictionary"
 				},
 				{
 					"type": "int",
@@ -70219,7 +70219,7 @@
 		},
 		"0xA218D2BBCAA7388C": {
 			"name": "_0xA218D2BBCAA7388C",
-			"comment": "Checked as a boolean predicate on a ped (primarily the player ped). Observed p1 values in scripts: 0 and 1.",
+			"comment": "Checked as a boolean predicate on a ped (primarily the player ped). p1: 0 or 1, other values return false.",
 			"params": [
 				{
 					"type": "Ped",
@@ -76127,7 +76127,7 @@
 		},
 		"0x08FC896D2CB31FCC": {
 			"name": "_0x08FC896D2CB31FCC",
-			"comment": "Called as an alternative branch to _FORCE_SPAWN_PERSCHAR with the same parameter signature, returning the spawned entity handle.",
+			"comment": "Alternative to _FORCE_SPAWN_PERSCHAR with the same params, but it does not spawn the ped: returns the entity only if the persistent character is already spawned, otherwise 0.",
 			"params": [
 				{
 					"type": "PersChar",
