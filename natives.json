@@ -4519,8 +4519,8 @@
 			"build": "1207"
 		},
 		"0x4A98E228A936DBCC": {
-			"name": "_0x4A98E228A936DBCC",
-			"comment": "Gets the hash for the currently playing speech line.",
+			"name": "_GET_PLAYING_SPEECH_FOR_PED",
+			"comment": "Returns the hash of the speech context currently being spoken by the ped (e.g. joaat(\"TAUNT_GEN_LOCATION\")), or 0 when silent. Counterpart to _GET_LAST_PLAYED_SPEECH_FOR_PED.",
 			"params": [
 				{
 					"type": "Ped",
@@ -21562,14 +21562,14 @@
 		},
 		"0x1D1B448D719415AB": {
 			"name": "_0x1D1B448D719415AB",
-			"comment": "_GET*",
+			"comment": "Commonly checked before calling _EVENT_GET_RECENT_EVENT for the same ped.\n_GET*",
 			"params": [
 				{
 					"type": "Ped",
 					"name": "ped"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0x83D43F0FD5276E4D": {
@@ -39483,7 +39483,7 @@
 		},
 		"0x1096603B519C905F": {
 			"name": "_0x1096603B519C905F",
-			"comment": "_SET_MISSION_NAME_*(FOR_ACTIVITY?/MINIGAME?)",
+			"comment": "Called with mission identifiers such as \"BRT2\" and \"CACR01\". Scripts frequently pass an empty string during cleanup.\n_SET_MISSION_NAME_*(FOR_ACTIVITY?/MINIGAME?)",
 			"params": [
 				{
 					"type": "const char*",
@@ -76243,14 +76243,14 @@
 		},
 		"0xA8120EBEAF290C7A": {
 			"name": "_0xA8120EBEAF290C7A",
-			"comment": "",
+			"comment": "Frequently checked alongside _IS_PERSISTENT_CHARACTER_VALID before performing additional operations on a persistent character.",
 			"params": [
 				{
-					"type": "Any",
-					"name": "p0"
+					"type": "PersChar",
+					"name": "persChar"
 				}
 			],
-			"return_type": "Any",
+			"return_type": "BOOL",
 			"build": "1207"
 		},
 		"0x69786495C92A3044": {
