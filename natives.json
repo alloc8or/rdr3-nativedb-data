@@ -109134,7 +109134,7 @@
 		},
 		"0x26E87218390E6729": {
 			"name": "_UI_FEED_POST_SAMPLE_TOAST",
-			"comment": "Example : https://pastebin.com/YZMBkAmW",
+			"comment": "Example and struct layouts: https://gist.github.com/fingaweg/306869bc8a456088138f1318767005f7\np2/p3: for title/subtitle that are not VAR_STRINGs, true treats them as text labels, false shows them as is.",
 			"params": [
 				{
 					"type": "Any*",
